@@ -5,8 +5,115 @@
     <link rel="self" type="application/atom+xml" href="https://ritiek.github.io/posts/atom.xml"/>
     <link rel="alternate" type="text/html" href="https://ritiek.github.io/posts/"/>
     <generator uri="https://www.getzola.org/">Zola</generator>
-    <updated>2026-06-10T00:00:00+00:00</updated>
+    <updated>2026-11-14T00:00:00+00:00</updated>
     <id>https://ritiek.github.io/posts/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Navigating Linux on (jailbroken) PS4 Remotely</title>
+        <published>2026-11-14T00:00:00+00:00</published>
+        <updated>2026-11-14T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://ritiek.github.io/2026/11/14/navigating-linux-on-jailbroken-ps4-remotely/"/>
+        <id>https://ritiek.github.io/2026/11/14/navigating-linux-on-jailbroken-ps4-remotely/</id>
+        
+        <content type="html" xml:base="https://ritiek.github.io/2026/11/14/navigating-linux-on-jailbroken-ps4-remotely/">&lt;p&gt;I recently attempted and got NixOS working on my PS4 on FW 9.00 through the browser-based
+(PSFree + Lapse) jailbreak. My PS4 Slim is based on the Baikal southbridge and LLMs helped me
+integrate its NixOS configuration into my ecosystem. So right now, the configuration is tightly
+coupled and exists in my dotfiles repository here:&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;ritiek&#x2F;dotfiles&#x2F;tree&#x2F;main&#x2F;machines&#x2F;nixstation&quot;&gt;https:&#x2F;&#x2F;github.com&#x2F;ritiek&#x2F;dotfiles&#x2F;tree&#x2F;main&#x2F;machines&#x2F;nixstation&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;From what I understand, installing Linux into the PS4&#x27;s internal hard drive has historically been
+unsupported on the Baikal southbridge, so I run Linux off an external drive connected to the PS4.
+Newer kernels &lt;a href=&quot;https:&#x2F;&#x2F;dionkill.github.io&#x2F;ps4-linux-tutorial&#x2F;revisions#baikal&quot;&gt;reportedly support Baikal much better now&lt;&#x2F;a&gt;
+though, and I&#x27;m already on the Strawberry 7.0.8 Baikal kernel but haven&#x27;t tried an internal install
+with it yet.&lt;&#x2F;p&gt;
+&lt;p&gt;I also plan to get a minimal NixOS configuration for it that&#x27;d be decoupled from the rest of
+my flake, but it&#x27;ll be a few months before I get physical access to my PS4 again and take an
+attempt at this.&lt;&#x2F;p&gt;
+&lt;p&gt;The more recent jailbreak on 9.00 (the PSFree WebKit exploit chained with the Lapse kernel exploit,
+which I run through &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;ArabPixel&#x2F;WebKitty&quot;&gt;WebKitty&lt;&#x2F;a&gt;) is completely software-based
+and unlike the previous pOOBs4 kernel exploit, it doesn&#x27;t require physically plugging the USB flash
+storage in and out of the PS4. That said, I&#x27;ve noticed my PS4 getting stuck in a frozen state and
+requiring a hard reboot to recover from, in like 10-15% of all attempts. This requires physical
+access to the PS4 to hard reboot. I guess I could work around this through a relay switch
+controllable over Wi-Fi (like the &lt;a href=&quot;&#x2F;2022&#x2F;11&#x2F;05&#x2F;flashing-tasmota-on-lctech-4ch-relay&#x2F;&quot;&gt;Tasmota relay&lt;&#x2F;a&gt;
+or the &lt;a href=&quot;&#x2F;2025&#x2F;07&#x2F;27&#x2F;flashing-openbeken-on-3-pin-wifi-switch-based-on-bc101ve-11p&#x2F;&quot;&gt;OpenBeken switch&lt;&#x2F;a&gt;
+I&#x27;ve flashed before) by forcing a hard reboot remotely. I initially wondered if my PS4 being based
+on the Baikal southbridge could be relevant to this freezing issue, but it seems the Lapse kernel
+exploit itself isn&#x27;t fully reliable and
+&lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;Feyzee61&#x2F;psfree_lapse&quot;&gt;failed attempts are known&lt;&#x2F;a&gt; to kernel panic or freeze the
+console.&lt;&#x2F;p&gt;
+&lt;p&gt;I also found out that my PS4 consumes 41-42W power on idle, and jumps to 49W when playing the game
+I tried on the PlayStation&#x27;s own OS (heavier games reportedly pull closer to 75-80W on the Slim) or
+when watching videos on YouTube in Zen browser on NixOS. I&#x27;m mainly concerned about the high power
+use on idle and so I&#x27;d prefer it to be off when not in use. The PlayStation&#x27;s own rest mode would
+draw only a couple of watts, but that&#x27;s not an option once the PS4 has booted into Linux.&lt;&#x2F;p&gt;
+&lt;p&gt;Powering the PS4 from the wall doesn&#x27;t automatically boot it up. It also requires a physical tap on
+the console&#x27;s power button to boot it or alternatively, pressing the PS button on a DualShock 4
+controller previously paired to the PS4 over Bluetooth also boots it up. My PS4 consumes 0.3W when
+it&#x27;s connected to the wall adapter while it&#x27;s awaiting boot. I figured I could simulate this PS
+button tap from my RPi400, which lives in very close proximity to my PS4 since I connect my RPi400
+with PS4 to get keyboard and mouse working with it whenever I have physical access to my PS4. I was
+also able to cheaply bring this idea to life with the help of LLMs. It seems one needs to spoof the
+DualShock 4&#x27;s Bluetooth MAC address and send a connection attempt through this spoofed MAC address
+to boot the PS4 up, as it wouldn&#x27;t for me with RPi400 sending out the connection attempt through
+its hardware MAC address. The LLM came up with this:&lt;&#x2F;p&gt;
+&lt;pre data-lang=&quot;nix&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-nix &quot;&gt;&lt;code class=&quot;language-nix&quot; data-lang=&quot;nix&quot;&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# The PS4 wakes from full power-off when its paired DS4 pages it over
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;# Bluetooth, so borrow the DS4&amp;#39;s address briefly and page the PS4.
+&lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;writeShellApplication &lt;&#x2F;span&gt;&lt;span&gt;{
+&lt;&#x2F;span&gt;&lt;span&gt;  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;name &lt;&#x2F;span&gt;&lt;span&gt;= &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;ps4-wake&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;;
+&lt;&#x2F;span&gt;&lt;span&gt;  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;runtimeInputs &lt;&#x2F;span&gt;&lt;span&gt;= [ &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;bluez iputils &lt;&#x2F;span&gt;&lt;span&gt;];
+&lt;&#x2F;span&gt;&lt;span&gt;  &lt;&#x2F;span&gt;&lt;span style=&quot;color:#d08770;&quot;&gt;text &lt;&#x2F;span&gt;&lt;span&gt;= &amp;#39;&amp;#39;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    # hci0 is re-registered after an address change and btmgmt exits 0
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    # even on failure, so retry power on until it reports powered.
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    use_addr() {
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;      btmgmt power off &amp;gt;&#x2F;dev&#x2F;null
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;      btmgmt public-addr &amp;quot;$1&amp;quot; &amp;gt;&#x2F;dev&#x2F;null
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;      for _ in $(seq 20); do
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;        btmgmt power on &amp;gt;&#x2F;dev&#x2F;null 2&amp;gt;&amp;amp;1
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;        [[ $(btmgmt info 2&amp;gt;&#x2F;dev&#x2F;null) == *&amp;quot;current settings: powered&amp;quot;* ]] &amp;amp;&amp;amp; return
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;        sleep 0.25
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;      done
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;      echo &amp;quot;hci0 did not come back up as $1&amp;quot; &amp;gt;&amp;amp;2
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;      return 1
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    }
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    trap &amp;#39;use_addr E4:5F:01:15:E9:A9&amp;#39; EXIT
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    use_addr 84:30:95:02:28:35  # DS4
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    for _ in 1 2 3 4 5; do
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;      l2ping -c 1 -t 5 28:3A:4D:B1:82:B2 &amp;gt;&#x2F;dev&#x2F;null 2&amp;gt;&amp;amp;1 &amp;amp;&amp;amp; break  # PS4
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    done
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    use_addr E4:5F:01:15:E9:A9
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    trap - EXIT
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    echo &amp;quot;Paged PS4, waiting for it to boot...&amp;quot;
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    for _ in $(seq 180); do
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;      ping -c 1 -W 1 10.13.37.2 &amp;gt;&#x2F;dev&#x2F;null 2&amp;gt;&amp;amp;1 &amp;amp;&amp;amp; { echo &amp;quot;PS4 is up&amp;quot;; exit 0; }
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    done
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    echo &amp;quot;PS4 did not come up&amp;quot; &amp;gt;&amp;amp;2
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;    exit 1
+&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;  &lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;&amp;#39;;
+&lt;&#x2F;span&gt;&lt;span&gt;})
+&lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
+&lt;p&gt;With this, running &lt;code&gt;ps4-wake&lt;&#x2F;code&gt; on my RPi400 works well to boot it up.&lt;&#x2F;p&gt;
+&lt;p&gt;I also have the initial Linux boot .bin payload stored on the external drive which I&#x27;m able to
+execute through the menu in &lt;a href=&quot;https:&#x2F;&#x2F;ko-fi.com&#x2F;s&#x2F;d64a916507&quot;&gt;GoldHEN v2.4b18.10&lt;&#x2F;a&gt; (or newer) under
+Utilities &amp;gt; PayLoader &amp;gt; LaunchPad. I also have my PS4 and RPi400 connected directly to each other
+through an Ethernet cable. The RPi400 serves its own custom hosted DNS server to block firmware
+updates and lets me access the PS4 remotely from the outside through a Tailscale subnet route (on my
+&lt;a href=&quot;&#x2F;2026&#x2F;03&#x2F;06&#x2F;quirks-of-self-hosting-an-overlay-networking-tool-ft-headscale&#x2F;&quot;&gt;Headscale&lt;&#x2F;a&gt; tailnet)
+where the PS4 has a static IP. I&#x27;m then able to access my PS4 using chiaki-ng and run the jailbreak
+and have it execute the relevant .bin payload and boot into NixOS. The NixOS then runs its own
+Tailscale node which lets me cut off the RPi400 hop.&lt;&#x2F;p&gt;
+&lt;p&gt;I tried some old GPU-dependent games through Lutris but ran into display and rendering glitches
+after a couple of minutes of play. Still needs debugging.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
     <entry xml:lang="en">
         <title>I got myself an Xteink X3 e-reader</title>
         <published>2026-06-10T00:00:00+00:00</published>

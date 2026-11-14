@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <link rel="preload" as="font" href="https://ritiek.github.io/fonts/vendor/jost/jost-v4-latin-regular.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="https://ritiek.github.io/fonts/vendor/jost/jost-v4-latin-700.woff2"  type="font/woff2" crossorigin>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="https://ritiek.github.io/main.css?v=1794692032">
+<link rel="stylesheet" href="https://ritiek.github.io/custom.css?v=1794692032">
+
+
+
+  
+  
+  
+  
+  
+    
+  
+
+  
+  
+    
+    
+  
+  
+  
+    
+  
+  
+  
+  
+    
+  
+  
+  
+
+
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
+
+	
+
+
+	
+
+<title>Navigating Linux on (jailbroken) PS4 Remotely | Ritiek Malhotra</title>
+<meta name="description" content="Just some of my adventures!">
+<link rel="canonical" href="https://ritiek.github.io/2026/11/14/navigating-linux-on-jailbroken-ps4-remotely/">
+
+
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <meta name="twitter:title" content="Navigating Linux on (jailbroken) PS4 Remotely">
+  <meta name="twitter:description" content="Just some of my adventures!">
+  <meta name="twitter:site" content="@">
+  <meta name="twitter:creator" content="@">
+  
+  <meta property="og:title" content="Navigating Linux on (jailbroken) PS4 Remotely">
+  <meta property="og:description" content="Just some of my adventures!">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ritiek.github.io/2026/11/14/navigating-linux-on-jailbroken-ps4-remotely/">
+
+  
+
+  <meta property="og:updated_time" content="">
+  <meta property="og:site_name" content="Navigating Linux on (jailbroken) PS4 Remotely">
+
+  
+
+  
+
+  
+  <meta property="article:publisher" content="https://www.facebook.com/">
+  <meta property="article:author" content="https://www.facebook.com/">
+  <meta property="og:locale" content="en_US">
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BreadcrumbList",
+    
+      
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          {
+            "@type": "ListItem",
+            "position":  1 ,
+            "name": "Home",
+            "item": "https://ritiek.github.io/"
+          },
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  2 ,
+            "name": "2026",
+            "item": "https://ritiek.github.io/2026/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  3 ,
+            "name": "11",
+            "item": "https://ritiek.github.io/2026/11/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  4 ,
+            "name": "14",
+            "item": "https://ritiek.github.io/2026/11/14/"
+          },
+        
+      
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+          
+          
+          {
+            "@type": "ListItem",
+            "position":  5 ,
+            "name": "Navigating Linux On Jailbroken Ps4 Remotely",
+            "item": "https://ritiek.github.io/2026/11/14/navigating-linux-on-jailbroken-ps4-remotely/"
+          },
+        
+      
+    
+  }
+</script>
+
+
+
+
+
+
+
+  <meta name="theme-color" content="#fff">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://ritiek.github.io/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://ritiek.github.io/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="https://ritiek.github.io/favicon-16x16.png">
+  
+    <link rel="manifest" href="https://ritiek.github.io/site.webmanifest" crossorigin>
+  
+
+
+  
+
+</head>
+
+  
+
+<body class="blog single">
+  
+  
+<div class="header-bar fixed-top"></div>
+<header class="navbar fixed-top navbar-expand-md navbar-light">
+	<div class="container">
+		<input class="menu-btn order-0" type="checkbox" id="menu-btn">
+		<label class="menu-icon d-md-none" for="menu-btn"><span class="navicon"></span></label>
+		<a class="navbar-brand order-1 order-md-0 me-auto" href="https://ritiek.github.io">Ritiek Malhotra</a>
+		<button id="mode" class="btn btn-link order-2 order-md-4" type="button" aria-label="Toggle mode">
+			<span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+			<span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+		</button>
+		<ul class="navbar-nav fork-me order-3 order-md-5">
+			
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://github.com/ritiek"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg><span class="ms-2 visually-hidden">GitHub</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://stackoverflow.com/users/6554943/ritiek"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 16h16"/><path d="M6 12h12"/><path d="M8 8h8"/><path d="M10 4h4"/></svg><span class="ms-2 visually-hidden">Stack Overflow</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://www.reddit.com/user/Ritiek"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><path d="M9 15c.5.7 1.5 1 3 1s2.5-.3 3-1"/></svg><span class="ms-2 visually-hidden">Reddit</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://www.linkedin.com/in/ritiek"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span class="ms-2 visually-hidden">LinkedIn</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="https://matrix.to/#/@ritiek:matrix.org"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h3v-2H4V5h2V3H3zm15 0v2h2v14h-2v2h3V3h-3zM8 8v8h8V8H8z"/></svg><span class="ms-2 visually-hidden">Matrix</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="mailto:ritiekmalhotra123@gmail.com"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-mail"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg><span class="ms-2 visually-hidden">Email</span></a>
+					</li>
+				
+					<li class="nav-item">
+						<a class="nav-link" href="/atom.xml"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span class="ms-2 visually-hidden">RSS</span></a>
+					</li>
+				
+			
+		</ul>
+		<div class="collapse navbar-collapse order-4 order-md-1">
+			<ul class="navbar-nav main-nav me-auto order-5 order-md-2">
+				
+					
+				
+				
+				
+					
+						<li class="nav-item">
+							<a class="nav-link" href="/posts/">Archive</a>
+						</li>
+					
+						<li class="nav-item">
+							<a class="nav-link" href="/about/">About</a>
+						</li>
+					
+				
+			</ul>
+			<div class="break order-6 d-md-none"></div>
+			
+				<form class="navbar-form flex-grow-1 order-7 order-md-3">
+					<input id="userinput" class="form-control is-search" type="search" placeholder="Search posts..."
+						aria-label="Search posts..." autocomplete="off">
+					<div id="suggestions" class="shadow bg-white rounded"></div>
+				</form>
+			
+		</div>
+	</div>
+
+</header>
+
+
+
+  
+<div class="wrap container" role="document">
+  <div class="content">
+    <div class="row justify-content-center">
+      <div class="col-md-12 col-lg-10 col-xxl-8">
+        <article>
+          <div class="blog-header">
+            <h1>Navigating Linux on (jailbroken) PS4 Remotely</h1>
+            
+<p><small>14 Nov 2026</small><p>
+
+          </div>
+          
+          <p>I recently attempted and got NixOS working on my PS4 on FW 9.00 through the browser-based
+(PSFree + Lapse) jailbreak. My PS4 Slim is based on the Baikal southbridge and LLMs helped me
+integrate its NixOS configuration into my ecosystem. So right now, the configuration is tightly
+coupled and exists in my dotfiles repository here:</p>
+<p><a href="https://github.com/ritiek/dotfiles/tree/main/machines/nixstation">https://github.com/ritiek/dotfiles/tree/main/machines/nixstation</a></p>
+<p>From what I understand, installing Linux into the PS4's internal hard drive has historically been
+unsupported on the Baikal southbridge, so I run Linux off an external drive connected to the PS4.
+Newer kernels <a href="https://dionkill.github.io/ps4-linux-tutorial/revisions#baikal">reportedly support Baikal much better now</a>
+though, and I'm already on the Strawberry 7.0.8 Baikal kernel but haven't tried an internal install
+with it yet.</p>
+<p>I also plan to get a minimal NixOS configuration for it that'd be decoupled from the rest of
+my flake, but it'll be a few months before I get physical access to my PS4 again and take an
+attempt at this.</p>
+<p>The more recent jailbreak on 9.00 (the PSFree WebKit exploit chained with the Lapse kernel exploit,
+which I run through <a href="https://github.com/ArabPixel/WebKitty">WebKitty</a>) is completely software-based
+and unlike the previous pOOBs4 kernel exploit, it doesn't require physically plugging the USB flash
+storage in and out of the PS4. That said, I've noticed my PS4 getting stuck in a frozen state and
+requiring a hard reboot to recover from, in like 10-15% of all attempts. This requires physical
+access to the PS4 to hard reboot. I guess I could work around this through a relay switch
+controllable over Wi-Fi (like the <a href="/2022/11/05/flashing-tasmota-on-lctech-4ch-relay/">Tasmota relay</a>
+or the <a href="/2025/07/27/flashing-openbeken-on-3-pin-wifi-switch-based-on-bc101ve-11p/">OpenBeken switch</a>
+I've flashed before) by forcing a hard reboot remotely. I initially wondered if my PS4 being based
+on the Baikal southbridge could be relevant to this freezing issue, but it seems the Lapse kernel
+exploit itself isn't fully reliable and
+<a href="https://github.com/Feyzee61/psfree_lapse">failed attempts are known</a> to kernel panic or freeze the
+console.</p>
+<p>I also found out that my PS4 consumes 41-42W power on idle, and jumps to 49W when playing the game
+I tried on the PlayStation's own OS (heavier games reportedly pull closer to 75-80W on the Slim) or
+when watching videos on YouTube in Zen browser on NixOS. I'm mainly concerned about the high power
+use on idle and so I'd prefer it to be off when not in use. The PlayStation's own rest mode would
+draw only a couple of watts, but that's not an option once the PS4 has booted into Linux.</p>
+<p>Powering the PS4 from the wall doesn't automatically boot it up. It also requires a physical tap on
+the console's power button to boot it or alternatively, pressing the PS button on a DualShock 4
+controller previously paired to the PS4 over Bluetooth also boots it up. My PS4 consumes 0.3W when
+it's connected to the wall adapter while it's awaiting boot. I figured I could simulate this PS
+button tap from my RPi400, which lives in very close proximity to my PS4 since I connect my RPi400
+with PS4 to get keyboard and mouse working with it whenever I have physical access to my PS4. I was
+also able to cheaply bring this idea to life with the help of LLMs. It seems one needs to spoof the
+DualShock 4's Bluetooth MAC address and send a connection attempt through this spoofed MAC address
+to boot the PS4 up, as it wouldn't for me with RPi400 sending out the connection attempt through
+its hardware MAC address. The LLM came up with this:</p>
+<pre data-lang="nix" style="background-color:#2b303b;color:#c0c5ce;" class="language-nix "><code class="language-nix" data-lang="nix"><span style="color:#65737e;"># The PS4 wakes from full power-off when its paired DS4 pages it over
+</span><span style="color:#65737e;"># Bluetooth, so borrow the DS4&#39;s address briefly and page the PS4.
+</span><span>(</span><span style="color:#bf616a;">writeShellApplication </span><span>{
+</span><span>  </span><span style="color:#d08770;">name </span><span>= &quot;</span><span style="color:#a3be8c;">ps4-wake</span><span>&quot;;
+</span><span>  </span><span style="color:#d08770;">runtimeInputs </span><span>= [ </span><span style="color:#bf616a;">bluez iputils </span><span>];
+</span><span>  </span><span style="color:#d08770;">text </span><span>= &#39;&#39;
+</span><span style="color:#a3be8c;">    # hci0 is re-registered after an address change and btmgmt exits 0
+</span><span style="color:#a3be8c;">    # even on failure, so retry power on until it reports powered.
+</span><span style="color:#a3be8c;">    use_addr() {
+</span><span style="color:#a3be8c;">      btmgmt power off &gt;/dev/null
+</span><span style="color:#a3be8c;">      btmgmt public-addr &quot;$1&quot; &gt;/dev/null
+</span><span style="color:#a3be8c;">      for _ in $(seq 20); do
+</span><span style="color:#a3be8c;">        btmgmt power on &gt;/dev/null 2&gt;&amp;1
+</span><span style="color:#a3be8c;">        [[ $(btmgmt info 2&gt;/dev/null) == *&quot;current settings: powered&quot;* ]] &amp;&amp; return
+</span><span style="color:#a3be8c;">        sleep 0.25
+</span><span style="color:#a3be8c;">      done
+</span><span style="color:#a3be8c;">      echo &quot;hci0 did not come back up as $1&quot; &gt;&amp;2
+</span><span style="color:#a3be8c;">      return 1
+</span><span style="color:#a3be8c;">    }
+</span><span style="color:#a3be8c;">    trap &#39;use_addr E4:5F:01:15:E9:A9&#39; EXIT
+</span><span style="color:#a3be8c;">    use_addr 84:30:95:02:28:35  # DS4
+</span><span style="color:#a3be8c;">    for _ in 1 2 3 4 5; do
+</span><span style="color:#a3be8c;">      l2ping -c 1 -t 5 28:3A:4D:B1:82:B2 &gt;/dev/null 2&gt;&amp;1 &amp;&amp; break  # PS4
+</span><span style="color:#a3be8c;">    done
+</span><span style="color:#a3be8c;">    use_addr E4:5F:01:15:E9:A9
+</span><span style="color:#a3be8c;">    trap - EXIT
+</span><span style="color:#a3be8c;">    echo &quot;Paged PS4, waiting for it to boot...&quot;
+</span><span style="color:#a3be8c;">    for _ in $(seq 180); do
+</span><span style="color:#a3be8c;">      ping -c 1 -W 1 10.13.37.2 &gt;/dev/null 2&gt;&amp;1 &amp;&amp; { echo &quot;PS4 is up&quot;; exit 0; }
+</span><span style="color:#a3be8c;">    done
+</span><span style="color:#a3be8c;">    echo &quot;PS4 did not come up&quot; &gt;&amp;2
+</span><span style="color:#a3be8c;">    exit 1
+</span><span style="color:#a3be8c;">  </span><span>&#39;&#39;;
+</span><span>})
+</span></code></pre>
+<p>With this, running <code>ps4-wake</code> on my RPi400 works well to boot it up.</p>
+<p>I also have the initial Linux boot .bin payload stored on the external drive which I'm able to
+execute through the menu in <a href="https://ko-fi.com/s/d64a916507">GoldHEN v2.4b18.10</a> (or newer) under
+Utilities &gt; PayLoader &gt; LaunchPad. I also have my PS4 and RPi400 connected directly to each other
+through an Ethernet cable. The RPi400 serves its own custom hosted DNS server to block firmware
+updates and lets me access the PS4 remotely from the outside through a Tailscale subnet route (on my
+<a href="/2026/03/06/quirks-of-self-hosting-an-overlay-networking-tool-ft-headscale/">Headscale</a> tailnet)
+where the PS4 has a static IP. I'm then able to access my PS4 using chiaki-ng and run the jailbreak
+and have it execute the relevant .bin payload and boot into NixOS. The NixOS then runs its own
+Tailscale node which lets me cut off the RPi400 hop.</p>
+<p>I tried some old GPU-dependent games through Lutris but ran into display and rendering glitches
+after a couple of minutes of play. Still needs debugging.</p>
+
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  
+    
+<footer class="footer text-muted">
+	<div class="container">
+		<div class="row">
+			<div class="col-lg-8 order-last order-lg-first">
+				<ul class="list-inline">
+					
+						<li class="list-inline-item">Powered by <a href="https://www.getzola.org/">Zola</a></li>
+					
+				</ul>
+			</div>
+			<div class="col-lg-8 order-first order-lg-last text-lg-end">
+				<ul class="list-inline">
+					
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+
+  
+
+  
+<script type="text/javascript" src="https://ritiek.github.io/js/main.js" defer></script>
+
+  <script type="text/javascript" src="https://ritiek.github.io/plugins/elasticlunr.min.js"></script>
+  <script type="text/javascript">
+    console.log("Loading search index...");
+    fetch("https://ritiek.github.io/search_index.en.json")
+      .then(response => {
+        console.log("Search index response:", response.status);
+        if (!response.ok) {
+          throw new Error('Search index not found');
+        }
+        return response.json();
+      })
+      .then(data => { 
+        console.log("Search index loaded successfully");
+        window.searchIndex = data;
+        var script = document.createElement('script');
+        script.src = "https://ritiek.github.io/js/search.js";
+        document.body.appendChild(script);
+      })
+      .catch(error => {
+        console.error("Error loading search index:", error);
+      });
+  </script>
+
+  
+</body>
+</html>
